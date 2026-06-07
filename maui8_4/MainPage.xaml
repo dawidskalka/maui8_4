@@ -1,0 +1,46 @@
+﻿ ﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="maui8_4.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="25" VerticalOptions="Center">
+
+            <Label Text="Kalkulator z Bindingiem"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#2C3E50"
+                   HorizontalOptions="Center" />
+
+            <VerticalStackLayout Spacing="15">
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                    <VerticalStackLayout Grid.Column="0" Spacing="5">
+                        <Label Text="Liczba 1:" FontAttributes="Bold" TextColor="#34495E" />
+                        <Entry Text="{Binding Liczba1, Mode=TwoWay}" Keyboard="Numeric" FontSize="18" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="5">
+                        <Label Text="Liczba 2:" FontAttributes="Bold" TextColor="#34495E" />
+                        <Entry Text="{Binding Liczba2, Mode=TwoWay}" Keyboard="Numeric" FontSize="18" />
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*, *, *, *" ColumnSpacing="10" HeightRequest="60">
+                <Button Grid.Column="0" Text="+" FontSize="22" BackgroundColor="#3498DB" TextColor="White" Clicked="OnAddClicked" />
+                <Button Grid.Column="1" Text="–" FontSize="22" BackgroundColor="#E67E22" TextColor="White" Clicked="OnSubtractClicked" />
+                <Button Grid.Column="2" Text="*" FontSize="22" BackgroundColor="#9B59B6" TextColor="White" Clicked="OnMultiplyClicked" />
+                <Button Grid.Column="3" Text="/" FontSize="22" BackgroundColor="#E74C3C" TextColor="White" Clicked="OnDivideClicked" />
+            </Grid>
+
+            <Border StrokeThickness="1" Stroke="#BDC3C7" Padding="20" BackgroundColor="#FAFAFA" HorizontalOptions="FillAndExpand">
+                <Label Text="{Binding Wynik, StringFormat='Wynik: {0}'}"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="#27AE60"
+                       HorizontalOptions="Center" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
